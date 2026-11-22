@@ -1,0 +1,18 @@
+side: red
+calibrated: true
+pivot_world: [0.0, 2.07, 0.640]
+hub_world: [0.0, 0.116, 0.928]
+camera_offset_body: [0.0, 0.036, -0.070]
+muzzle_offset_body: [0.0, 0.120, -0.145]
+base_yaw: 3.141592653589793
+# Gazebo IMU orientation is relative to its initial heading.
+imu_world_yaw_offset: 3.141592653589793
+rune_radius: 0.350
+lamp_radius: 0.0475
+pitch_limits: [-0.174533, 0.785398]
+gravity: 9.81
+fire_interval: 0.42
+alignment_tolerance: 0.014
+maximum_image_age: 0.18
+controller_latency: 0.025
+maximum_pnp_disagreement: 0.10

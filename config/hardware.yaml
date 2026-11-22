@@ -1,0 +1,17 @@
+# Fill measured values, calibrate the camera, then validate pointing with firing disabled.
+side: blue
+calibrated: false
+pivot_world: [0.0, 0.0, 0.0]
+hub_world: [0.0, 2.0, 0.5]
+camera_offset_body: [0.0, 0.0, 0.0]
+muzzle_offset_body: [0.0, 0.0, 0.0]
+base_yaw: 0.0
+rune_radius: 0.350
+lamp_radius: 0.0475
+pitch_limits: [-0.174533, 0.785398]
+gravity: 9.81
+fire_interval: 0.5
+alignment_tolerance: 0.01
+maximum_image_age: 0.12
+controller_latency: 0.03
+maximum_pnp_disagreement: 0.10
