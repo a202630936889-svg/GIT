@@ -1,0 +1,7 @@
+/ec.v2/MDK-ARM/ec.v2/
+/ec.v2/MDK-ARM/.vscode/
+/ec.v2/MDK-ARM/DebugConfig/
+/ec.v2/MDK-ARM/*.uvguix.*
+/ec.v2/MDK-ARM/*.uvoptx
+/ec.v2/MDK-ARM/*.lst
+/ec.v2/MDK-ARM/RTE/**/*.dbgconf.base@*

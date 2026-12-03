@@ -1,0 +1,2 @@
+# Preserve the original bytes of the imported project files.
+/ec.v2/** -text
