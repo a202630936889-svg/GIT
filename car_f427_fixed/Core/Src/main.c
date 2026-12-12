@@ -27,6 +27,7 @@
 #include "Chassis.h"
 #include "Servo.h"
 #include "ps2.h"
+#include "DebugUart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -39,6 +40,7 @@
 /* ---- 主循环节拍 ---- */
 #define CTRL_PERIOD_MS        10U     /* 10ms 一个控制周期 = 100Hz */
 #define LED_HEARTBEAT_MS      500U    /* LED_RUN 亮灭各 500ms */
+#define DEBUG_PRINT_MS        200U    /* 串口调试遥测 200ms 打印一次 (5Hz) */
 
 /* ---- 手柄 ---- */
 #define PS2_LOST_FRAMES       30U     /* 连续 30 帧读失败（约 300ms）判定掉线 */
@@ -87,9 +89,13 @@ static uint8_t    s_ps2_ok;       /* 通信正常（1 = 在线） */
 static uint16_t   s_lost;         /* 连续失败帧数 */
 static uint8_t    s_armed;        /* 已解锁，允许输出功率 */
 static uint8_t    s_servo_angle;  /* 当前舵机角度 0..180 */
+static int16_t    s_cmd_vx;       /* 当前下发给底盘的三轴目标（千分制） */
+static int16_t    s_cmd_vy;
+static int16_t    s_cmd_wz;
 static uint8_t    s_beat_led;     /* 心跳灯当前状态 */
 static uint32_t   s_tick;         /* 上一拍 HAL_GetTick() */
 static uint32_t   s_beat;         /* 心跳计时基准 */
+static uint32_t   s_dbg_tick;     /* 串口定时打印基准 */
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -281,12 +287,18 @@ static void App_ControlChassis(void)
         {
             Chassis_Stop();
         }
+        s_cmd_vx = 0;
+        s_cmd_vy = 0;
+        s_cmd_wz = 0;
         s_armed = 0U;
         return;
     }
 
     if (s_ps2_fresh == 0U)
     {
+        s_cmd_vx = 0;
+        s_cmd_vy = 0;
+        s_cmd_wz = 0;
         Chassis_Mix(0, 0, 0);
         return;
     }
@@ -300,12 +312,18 @@ static void App_ControlChassis(void)
     {
         if ((vx != 0) || (vy != 0) || (wz != 0))
         {
+            s_cmd_vx = 0;
+            s_cmd_vy = 0;
+            s_cmd_wz = 0;
             return;
         }
         s_armed = 1U;
         Motor_Enable();
     }
 
+    s_cmd_vx = vx;
+    s_cmd_vy = vy;
+    s_cmd_wz = wz;
     Chassis_Mix(vx, vy, wz);
 }
 
@@ -352,6 +370,65 @@ static void App_ServiceLeds(void)
     else
     {
         App_LedErr((uint8_t)(((now % 1000U) < 100U) ? 1U : 0U));
+    }
+}
+
+static const char *App_Ps2LinkStr(void)
+{
+    uint8_t link = PS2_GetLink();
+
+    if (s_ps2_ok != 0U)
+    {
+        return "OK";
+    }
+    if (link == PS2_LINK_GARBAGE)
+    {
+        return "BAD";
+    }
+    return "NONE";
+}
+
+static void App_PrintDebugLine(void)
+{
+    DebugUart_Printf(
+        "[DBG] ps2=%s(%s) arm=%u stk=(%u,%u,%u) cmd=(%d,%d,%d) whl=(%d,%d,%d,%d) sv=%u\r\n",
+        App_Ps2LinkStr(),
+        (PS2_IsAnalog() != 0U) ? "ANA" : "DIG",
+        (unsigned int)s_armed,
+        (unsigned int)s_ps2.left_x,
+        (unsigned int)s_ps2.left_y,
+        (unsigned int)s_ps2.right_x,
+        (int)s_cmd_vx,
+        (int)s_cmd_vy,
+        (int)s_cmd_wz,
+        (int)Chassis_GetOutput(0U),
+        (int)Chassis_GetOutput(1U),
+        (int)Chassis_GetOutput(2U),
+        (int)Chassis_GetOutput(3U),
+        (unsigned int)s_servo_angle);
+}
+
+static void App_ServiceUart(void)
+{
+    uint32_t now = HAL_GetTick();
+    DebugUart_Cmd_t cmd = DebugUart_PollCmd();
+
+    if (cmd == DEBUG_CMD_TOGGLE_LED)
+    {
+        s_beat_led = (uint8_t)(s_beat_led ^ 1U);
+        s_beat     = now;
+        App_LedRun(s_beat_led);
+        DebugUart_Printf("Pin Toggle Already (LED_RUN=%u)\r\n", (unsigned int)s_beat_led);
+    }
+    else if (cmd == DEBUG_CMD_STATUS)
+    {
+        App_PrintDebugLine();
+    }
+
+    if ((DebugUart_IsStreamOn() != 0U) && ((now - s_dbg_tick) >= DEBUG_PRINT_MS))
+    {
+        s_dbg_tick = now;
+        App_PrintDebugLine();
     }
 }
 /* USER CODE END 0 */
@@ -401,12 +478,19 @@ int main(void)
   PS2_Init();              /* 开 DWT、总线进空闲电平、等接收器上电稳定 */
   PS2_SetupAnalogMode();   /* 开机先主动切一次模拟模式，不等它自己报数字模式 */
 
+  DebugUart_Init();        /* J_UART1 (PA9/PA10) 115200 8N1 调试串口 */
+  DebugUart_Printf("\r\n=== car_f427 boot: 180MHz USART1=115200 ===\r\n");
+  DebugUart_Printf("cmds: h=help s=status p=stream t/c1234=toggle_led\r\n");
+
 #if CHASSIS_SELFTEST
+  DebugUart_Printf("[DBG] selftest start\r\n");
   Chassis_SelfTest();      /* ★ 只在架空车轮时打开 */
+  DebugUart_Printf("[DBG] selftest done\r\n");
 #endif
 
   s_tick = HAL_GetTick();
   s_beat = s_tick;
+  s_dbg_tick = s_tick;
 
 #if DIAG_SERVO_SWEEP
   {
@@ -448,6 +532,7 @@ int main(void)
       Chassis_Update();
       App_ServiceServo();
       App_ServiceLeds();
+      App_ServiceUart();
     }
   }
   /* USER CODE END 3 */

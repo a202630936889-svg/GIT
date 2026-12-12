@@ -12,7 +12,7 @@
 | `jgb37_545_f401/` | 中期考核 | JGB37-545 减速电机 + PS2 遥控控制工程，含电机测试与 `hex/` 固件 |
 | `servo_f401/` | 中期考核 | 舵机控制工程，含 PS2 遥控与扫掠测试固件 |
 | `car_f427/` | 初级小车 | **四驱麦轮 + SG90 舵机 + PS2 手柄**，含技术文档与固件 |
-| `car_f427_fixed/` | 初级小车 | 上述工程的修复版，控制逻辑重写，附带 GCC 构建脚本与固件 |
+| `car_f427_fixed/` | 初级小车 | 上述工程的修复版，控制逻辑重写，已集成 `USART1`（PA9/PA10）调试串口、GCC 构建脚本与 [技术文档](car_f427_fixed/docs/技术文档_2027机甲杯电控中期考核.md) |
 | `serial_f401/` | 初级小车 | 串口通信（USART1），考核题目 2 |
 
 ### 初级小车（`car_f427/`）
@@ -38,7 +38,7 @@
 | 5 | 远程控制角度 / 速度（遥控小车） | `main.c`、`User/Chassis.c` |
 | 6 | Git 代码管理 | 本仓库 |
 
-接线与上电流程见 [`car_f427/README.md`](car_f427/README.md)。
+接线与上电流程见 [`car_f427/README.md`](car_f427/README.md)；最终修复版（含 `USART1` 调试串口与最新固件）见 [`car_f427_fixed/README.md`](car_f427_fixed/README.md) 与 [`car_f427_fixed/docs/技术文档_2027机甲杯电控中期考核.md`](car_f427_fixed/docs/技术文档_2027机甲杯电控中期考核.md)。
 
 ### 串口通信（`serial_f401/`）
 

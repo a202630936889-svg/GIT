@@ -31,4 +31,7 @@ void    Chassis_Update(void);
 /* 立即关闭驱动使能，清掉 PWM 及限斜率状态。 */
 void    Chassis_Stop(void);
 
+/* 读取单轮限斜率后的当前输出占空比（千分制，供串口遥测打印） */
+int16_t Chassis_GetOutput(uint8_t wheel);
+
 #endif

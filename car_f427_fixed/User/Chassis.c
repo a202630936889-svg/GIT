@@ -111,6 +111,16 @@ void Chassis_SetWheelRaw(uint8_t wheel, int16_t permille)
     }
 }
 
+int16_t Chassis_GetOutput(uint8_t wheel)
+{
+    if (wheel >= MOTOR_NUM)
+    {
+        return 0;
+    }
+
+    return s_output[wheel];
+}
+
 void Chassis_Stop(void)
 {
     uint8_t i;

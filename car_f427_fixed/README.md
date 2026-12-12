@@ -114,7 +114,8 @@ User/                  ← 自己写的，CubeMX 重新生成不会覆盖
   Chassis.h/.c         麦轮逆解算 + 限斜率 + 自检
   Servo.h/.c           TIM12_CH1 50Hz，CCR 直接就是脉宽微秒数
   ps2.h/.c             PS2 协议（软件时序，50kHz）、强制模拟模式
-Core/Src/main.c        应用层：手柄 -> 三轴速度 -> 底盘 + 舵机 + 指示灯
+  DebugUart.h/.c       J_UART1 (PA9/PA10) 115200 非阻塞调试串口与指令交互
+Core/Src/main.c        应用层：手柄 -> 三轴速度 -> 底盘 + 舵机 + 指示灯 + 串口遥测
 verify_math.py         把 main.c 的算术搬到 PC 上跑的方向/比例校验
 ```
 
@@ -159,6 +160,7 @@ verify_math.py         把 main.c 的算术搬到 PC 上跑的方向/比例校�
 | PS2 CMD | PG14 | GPIO 输出 |
 | LED_RUN | PG6 | GPIO 输出 |
 | LED_ERR | PG7 | GPIO 输出 |
+| 调试串口 | **PA9 / PA10** | USART1 (115200 8N1) → `J_UART1`（TX=PA9 / RX=PA10） |
 | HSE | PH0 / PH1 | 12MHz 晶振 |
 
 板上 LED 是高电平点亮还是低电平点亮，说明书里没写。
