@@ -19,6 +19,20 @@ https://learn.microsoft.com/en-us/windows/wsl/connect-usb （2026-11-22 核对�
 看到 ``lsusb`` 不代表一定有可用的 ``/dev/videoX``。串口优先使用稳定的 ``/dev/serial/by-id/...``。
 本次没有安装额外 USB 驱动或修改任何真实 USB 设备绑定。
 
+相机预览与读帧检查
+------------------
+
+独立预览工具只需要 Python 和能显示窗口的 OpenCV，无需相机内参或 ROS。先试实际的设备号::
+
+    python3 tools/preview_camera.py --source /dev/video0 --width 1280 --height 720 --fps 60 --fourcc MJPG --output recordings/camera-check
+
+Windows 已有 OpenCV 时，用 ``python`` 和 ``--source 0`` 代替 ``python3`` 和 ``--source /dev/video0``。
+按 Q 或 Esc 退出。默认预热 1 秒，之后采样约 10 秒。加入 ``--no-display`` 可测量关闭窗口时的读帧表现。
+``camera_report.json`` 同时记录请求值、后端报告值和实测值，``camera_preview.png`` 保存最后一张原始图像。
+读帧率按电脑实际经过的时间计算，包含预览的运行开销。读帧时间不包含曝光时刻信息，不能用于直接计算采图延迟。
+若相机不支持请求的 MJPG 模式，可先去掉 ``--fourcc`` 再检查报告。使用 ``--video 路径`` 可按原视频帧率回放，
+回放报告会标明来源，不能用于证明真相机实时采图。完整的实时演示可另用系统录屏录制。
+
 相机内参
 --------
 

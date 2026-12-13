@@ -90,6 +90,9 @@ optical_to_body 可配置，默认相机前向对齐机体 +Y。所有角度用�
 实机接入
 --------
 
+首次接相机时可先用 ``tools/preview_camera.py`` 独立查看实时画面、实际读帧率和帧间隔，
+并保存截图及 JSON。这个工具只依赖 Python 与 OpenCV，接线和用法见 ``docs/hardware.rst``。
+
 详见 docs/hardware.rst 和 firmware/vision_protocol.h。
 config/hardware.yaml 的 calibrated=false，串口默认不开运动、不开发射。
 先验证相机内参、相机/枪管外参、轮盘中心和半径、IMU 参考、弹速、延迟、限位及急停，再启用运动。
