@@ -1,0 +1,112 @@
+ROBOMINI 2027 视觉中期项目
+========================
+
+这是图像驱动的 ROS 2 视觉工程，提供灯效分类、PnP 位姿、转角计算、短时运动预测、
+抛物线补偿、四阶段仿真、独立录像评估，以及相机和串口的实机接入准备。
+默认不自动发射。仿真成绩是本机测试结果，正式考核由组委会评审。
+
+环境与目录
+----------
+
+* Ubuntu 24.04 / WSL 2（此机器的发行版存放在 D:\WSL\Ubuntu-24.04）。
+* ROS 2 Jazzy / Gazebo Harmonic / OpenCV / NumPy / SciPy / PyYAML / Pillow / pyserial。
+* 视觉仓库：``/home/hsr/Projects/robomini_vision``。
+* 官方仿真：``/home/hsr/Projects/robomini_sim``，来自 https://github.com/tianze-dev/robomini_sim 。
+* 仿真使用官方模型、碰撞、计分和控制插件，视觉源代码在独立仓库内。
+* 仿真提供的 ``robomini_interfaces`` 是本包的编译和运行依赖。
+
+开始使用
+--------
+
+Windows 输出目录里的“仿真识别预览”“仿真自动击打”“一键四阶段验收”均可直接双击。
+三者会启动并管理自己的仿真，请先关掉之前打开的仿真终端。一个 ROS 域内只允许一个视觉控制器。
+关闭终端或按 Ctrl+C 停止；不要同时运行多个击打程序。
+
+Ubuntu 终端等价命令::
+
+    cd ~/Projects/robomini_vision
+    bash scripts/run_simulation.bash observe blue
+    bash scripts/run_simulation.bash auto blue
+    bash scripts/run_simulation.bash assess blue ~/Projects/robomini_vision/recordings/my-run
+
+红方把 ``blue`` 改为 ``red``。验收命令会复位虚拟世界，输出 result.json、原始事件、
+逐帧状态、截图和 demonstration.mp4。录像按真实墙钟时间以 20fps 采样；画面同时显示仿真时间。
+一轮结束后自动停止视觉和仿真。
+
+如果仿真已经单独启动，另开终端运行::
+
+    source ~/Projects/robomini_sim/local/env.bash
+    ros2 run robomini_vision vision_node --ros-args -p use_sim_time:=true -p display:=true
+
+上式只跟踪，不发射。仅在虚拟仿真中需要发射时增加 ``-p auto_fire:=true``。
+红方还需 ``-p geometry_config:=/home/hsr/Projects/robomini_vision/config/simulation_red.yaml``。
+
+算法结构
+--------
+
+``core.py`` 没有 ROS 依赖。HSV 分割后提取矩形灯条，以尺寸、长宽比、对称性和朝向筛选组合。
+四条灯为待激活，两条对称灯为已激活。四个灯条中心用于 IPPE 平面 PnP；标定平面用于独立的
+射线交点定位和深度一致性检查。两种方法都使用实测或 CAD 标定参数。
+
+相机坐标为右、下、前；世界 Z 向上，轮盘在 Y 为常数的平面。机体前向为 +Y，云台旋转为
+Rz(base_yaw+yaw) Rx(pitch)。camera_offset_body 与 muzzle_offset_body 均相对真实俯仰转轴。
+optical_to_body 可配置，默认相机前向对齐机体 +Y。所有角度用弧度，长度用米，时间用秒。
+
+五叶轮盘的观测角以 2pi/5 为周期展开，处理命中后目标切换；用 0.30 秒局部窗口拟合速度，
+必要时使用正则化二次模型估计加速度。预测控制延迟和弹丸飞行时间后的目标位置。
+枪口随云台运动，因此迭代计算低弹道解。发射还要求稳定观测、图像新鲜、云台对准及间隔满足。
+``/vision/status`` 中的 delta_yaw / delta_pitch 是从当前朝向到指令朝向的转角。
+
+``vision_node`` 只订阅图像、内参、云台反馈，不订阅 /rune/state、/rune/hit、/score。
+``assessment.py`` 单独读取真值评估，只启动/停止仿真控制器并记录结果，真值不传给瞄准算法。
+
+已知局限
+--------
+
+* 十字灯具有 90 度旋转对称性，PnP 的平移可用，绕靶法线的绝对旋转存在歧义；不能声称辨认了唯一靶面朝向。
+* 平面先验和半径来自已标定场地，不适用于未标定、倾斜或移动的轮盘。
+* HSV 阈值针对仿真，真实灯亮度、曝光、反光、遮挡、运动模糊需采集样本后调整。
+* 局部多项式不是对大能量整周期参数的完整辨识，高延迟或长时间遮挡时应禁止发射。
+* 弹道为无空气阻力模型。真实乒乓球受阻力、转速和弹速波动影响，必须实测补偿。
+* 已验证串口伪终端和相机视频回放，尚未连接真实电控、相机和发射机构。
+* 本机性能数据对应当前 Windows 主机/RTX 5060，不能当作 RedmiBook i5-13500H 的测量数据。
+
+测试与修改
+----------
+
+修改 core.py / node.py 后执行::
+
+    source ~/Projects/robomini_sim/local/env.bash
+    cd ~/Projects/robomini_vision
+    python3 -m unittest discover -s tests -v
+    bash scripts/build.bash
+
+测试包含颜色/旋转/尺度/噪声灯效、已知投影 PnP、安装转轴、IMU 初始参考、五叶切换、
+加速运动预测、弹道正向落点、CRC/分包/错包恢复、串口单次发射和超时、标定与圆拟合。
+独立评估的 classification 是近似逐帧匹配统计，受渲染灯效延迟、遮挡、视野和时间同步影响，
+不等同于正式考核的识别准确率。PnP 误差以灯面中心为参考，平面位置误差以撞击靶面中心为参考。
+仿真 /sim/reset 可能保留累计发射基线；result.json 同时保留 baseline_score 和按反馈增量统计的 measured_shots。
+
+实机接入
+--------
+
+首次接相机时可先用 ``tools/preview_camera.py`` 独立查看实时画面、实际读帧率和帧间隔，
+并保存截图及 JSON。这个工具只依赖 Python 与 OpenCV，接线和用法见 ``docs/hardware.rst``。
+
+详见 docs/hardware.rst 和 firmware/vision_protocol.h。
+config/hardware.yaml 的 calibrated=false，串口默认不开运动、不开发射。
+先验证相机内参、相机/枪管外参、轮盘中心和半径、IMU 参考、弹速、延迟、限位及急停，再启用运动。
+本项目提出的串口格式必须由电控端共同实现；它不是组委会强制协议，也不保证兼容现有固件。
+
+版本与提交
+----------
+
+本地 Git 已管理代码；交付含完整 Git bundle 和源码 ZIP。恢复 bundle::
+
+    git clone /path/to/robomini_vision.bundle robomini_vision
+    cd robomini_vision
+    git log --oneline
+
+目前没有远程仓库。创建自己的 GitHub/Gitee 空仓库后，可按个人账号身份设置远程并推送，
+将真实仓库网址交给组长。不要把官方仿真仓库地址当成自己的算法代码地址。
+记录每次改进和实际测试，不能把尚未接入的实机写成已验收。

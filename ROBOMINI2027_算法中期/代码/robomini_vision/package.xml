@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robomini_vision</name><version>1.0.0</version>
+  <description>Image-based lamp recognition, pose estimation and predictive aiming.</description>
+  <maintainer email="local@example.invalid">ROBOMINI vision project</maintainer><license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend><exec_depend>std_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend><exec_depend>robomini_interfaces</exec_depend>
+  <exec_depend>python3-opencv</exec_depend><exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend><exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-serial</exec_depend><exec_depend>std_srvs</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

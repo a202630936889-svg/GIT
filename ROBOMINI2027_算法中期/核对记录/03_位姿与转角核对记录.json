@@ -1,0 +1,47 @@
+{
+  "source_run": "20261122-181830-blue",
+  "source_log": "observations.jsonl",
+  "samples": [
+    {
+      "stage": "随机固定靶",
+      "image_sim_time_s": 7.484,
+      "camera_position_right_down_forward_m": [
+        -0.017656204787613185,
+        -0.00761898748616758,
+        1.970470514784789
+      ],
+      "camera_rotation_vector_rad": [
+        -0.18362667299673516,
+        -0.07622412450943476,
+        1.4855827814177651
+      ],
+      "reprojection_error_px": 0.8583557982451001,
+      "overlay_angle_record_sim_time_s": 7.4830000000000005,
+      "overlay_delta_yaw_rad": -0.005737302649297873,
+      "overlay_delta_pitch_rad": -0.16313702513887368,
+      "original_screenshot_reference": "演示/灯效与位姿_仿真截图.png",
+      "evidence_shown_at_video_s": 0.0
+    },
+    {
+      "stage": "小能量机关",
+      "image_sim_time_s": 9.984,
+      "camera_position_right_down_forward_m": [
+        -0.009275763309284191,
+        -0.23075735186654284,
+        1.9885721823223865
+      ],
+      "camera_rotation_vector_rad": [
+        -0.16353569289326164,
+        0.1888505139004671,
+        1.1058499576681746
+      ],
+      "reprojection_error_px": 0.026321123700655605,
+      "overlay_angle_record_sim_time_s": 9.982000000000001,
+      "overlay_delta_yaw_rad": 0.09075023720340955,
+      "overlay_delta_pitch_rad": 0.09317464581044033,
+      "original_screenshot_reference": "验证记录/小能量_原始截图.png",
+      "evidence_shown_at_video_s": 8.0
+    }
+  ],
+  "corresponding_demo": "分项演示/03_待激活靶位姿与转角.mp4"
+}
