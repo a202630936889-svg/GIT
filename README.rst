@@ -126,3 +126,28 @@ config/hardware.yaml 的 calibrated=false，串口默认不开运动、不开发
   计分完成后最多等待 3 秒，正常保留约 1 秒最终计分画面。仍应解码成片复核。
 * diagnostics 对照有效命中统计前 150 ms 内的漏检，不剔除这些样本。
   时间关联不能单独证明遮挡。processing_ms 不含完整传输与显示延迟。
+
+评审版验证
+----------
+
+在仓库根目录运行。除 ROS 环境外，视频导出还使用 ffmpeg、Pillow 和 Noto Sans CJK 字体。::
+
+    source ~/Projects/robomini_sim/local/env.bash
+    python3 -m pytest -q
+    python3 -m tools.replay_regression > regression.json
+
+tests/fixtures/audit02 保存了 15 张蓝方原始仿真图。baseline.json 为 a50fcf6
+版本检测器的输出，每条依次为状态和像素中心 x、y。比对时要求数量、状态相同，
+中心距离不超过 2 像素，检测不可重复匹配。空帧也参加测试。基线不是人工真值。
+工具在原图不一致时返回非零状态。扰动差异完整写入 JSON，并由 pytest 单独检查。
+
+要生成新的一轮蓝方录像，可选用无界面模式。请使用新的 RUN 目录。::
+
+    RUN="$PWD/recordings/blue-$(date +%Y%m%d-%H%M%S)"
+    ROBOMINI_HEADLESS=1 bash scripts/run_simulation.bash assess blue "$RUN"
+    python3 -m tools.export_review "$RUN" "$RUN/review"
+    python3 -m tools.export_pose "$RUN" --mode small
+
+export_review 在原始画面上方加注中文阶段和计分，单独导出首次连续随机固定靶
+区间的灯效识别片段。第 02 题为 MaixVision 板端 camera_capture.py 示例的独立实拍。
+仿真退出时由 ROS launch 统一通知各节点结束。官方仿真源码未改动。
