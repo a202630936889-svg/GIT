@@ -21,6 +21,7 @@ from cv_bridge import CvBridge
 from sensor_msgs.msg import Image, CameraInfo
 import yaml
 from .core import Geometry
+from .evidence import complete, summarize
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from robomini_interfaces.msg import RuneState, RuneHit, ScoreBoard, GimbalToVision
@@ -42,6 +43,12 @@ class Assessment(Node):
         self.truth = deque(maxlen=100)
         self.hits, self.metrics = [], []
         self.latest_frame = None
+        self.frame_counts = []
+        self.frame_index = []
+        self.written_counts = []
+        self.processing_times = []
+        self.frames_written = 0
+        self.first_final_frame = None
         self.writer = None
         self.stage_frames = set()
         self.motion = {mode: [] for mode in ('fixed', 'random_fixed', 'small', 'big')}
@@ -102,6 +109,7 @@ class Assessment(Node):
 
     def status(self, message):
         row = json.loads(message.data)
+        self.processing_times.append(row['processing_ms'])
         self.raw.write(json.dumps(dict(kind='vision', **row))+'\n')
         if not self.truth:
             return
@@ -135,13 +143,13 @@ class Assessment(Node):
             if distances[index] < .12 and index not in matched:
                 matched.add(index)
                 expected = {0:'off', 1:'pending', 2:'active'}[truth['states'][index]]
-                self.metrics.append(dict(kind='classification', mode=truth['mode'],
+                self.metrics.append(dict(kind='classification', stamp=row['stamp'], mode=truth['mode'],
                                          expected=expected, predicted=detection['state'], distance=distances[index]))
             else:
-                self.metrics.append(dict(kind='classification', mode=truth['mode'],expected='none',predicted=detection['state']))
+                self.metrics.append(dict(kind='classification', stamp=row['stamp'], mode=truth['mode'],expected='none',predicted=detection['state']))
         for index, state in enumerate(truth['states']):
             if state and index in visible and index not in matched:
-                self.metrics.append(dict(kind='classification', mode=truth['mode'],
+                self.metrics.append(dict(kind='classification', stamp=row['stamp'], mode=truth['mode'],
                                          expected={1:'pending', 2:'active'}[state], predicted='missed'))
         if row['target'] and 1 in truth['states']:
             i = truth['states'].index(1)
@@ -162,6 +170,9 @@ class Assessment(Node):
         cv2.putText(frame, f'INDEPENDENT EVALUATOR | {mode} | hits={hits} | sim={stamp(message.header.stamp):.3f}s',
                     (12, frame.shape[0]-13), cv2.FONT_HERSHEY_SIMPLEX, .6, (255,255,255), 1, cv2.LINE_AA)
         self.latest_frame = frame
+        self.frame_counts = list(hits)
+        self.image_stamp = stamp(message.header.stamp)
+        self.image_mode = mode
         quality=sum(self.truth[-1]['states']) if self.truth else 0
         if quality>self.stage_quality.get(mode,-1):
             cv2.imwrite(str(self.output/f'{mode}.png'), frame)
@@ -177,11 +188,20 @@ class Assessment(Node):
             if not self.writer.isOpened():
                 raise RuntimeError('Video encoder unavailable')
         self.writer.write(self.latest_frame)
+        self.written_counts = self.frame_counts.copy()
+        if complete(self.written_counts) and self.first_final_frame is None:
+            self.first_final_frame = self.frames_written
+            if not cv2.imwrite(str(self.output/'final.png'), self.latest_frame):
+                raise OSError('Cannot save final score frame')
+        self.frame_index.append(dict(frame=self.frames_written, stamp=self.image_stamp,
+                                     mode=self.image_mode, counts=self.written_counts))
+        self.frames_written += 1
 
     def finish(self, elapsed):
         if self.writer:
             self.writer.release()
         self.raw.close()
+        (self.output/'frames.json').write_text(json.dumps(self.frame_index))
         classifications = [m for m in self.metrics if m['kind']=='classification']
         poses = [m for m in self.metrics if m['kind']=='pose']
         def stats(values):
@@ -199,6 +219,11 @@ class Assessment(Node):
                       pnp_error_m=stats([m['pnp_error_m'] for m in poses]),
                       plane_error_m=stats([m['plane_error_m'] for m in poses]),
                       metric_note='Truth at nearest stamp <=60ms, linear motion interpolation; exclude observed lamp transitions. Miss counts require full lamp cross in camera FOV; occlusion not modeled. False detections included. Pose is LED-front translation. Controller never subscribes to truth.')
+        result['diagnostics'] = summarize(self.metrics, self.hits, self.processing_times)
+        result['video'] = dict(frames=self.frames_written, fps=20,
+                               final_counts=self.written_counts,
+                               first_final_frame=self.first_final_frame,
+                               complete=complete(self.written_counts))
         (self.output/'result.json').write_text(json.dumps(result, indent=2))
         (self.output/'metrics.json').write_text(json.dumps(self.metrics))
         return result
@@ -239,7 +264,9 @@ def main():
         log = (node.output/'controller.log').open('w')
         controller = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         start = last = next_frame = time.monotonic()
-        while time.monotonic()-start < args.timeout:
+        deadline = start + args.timeout
+        final_deadline = None
+        while time.monotonic() < (final_deadline or deadline):
             rclpy.spin_once(node, timeout_sec=.01)
             now=time.monotonic()
             while next_frame<=now:
@@ -248,8 +275,14 @@ def main():
                 print(json.dumps(dict(elapsed=round(now-start,1),score=node.score)),flush=True); last=now
             if controller.poll() is not None:
                 raise RuntimeError('Vision process exited; inspect controller.log')
-            if node.score and min(node.score['mode_hits'])>=5:
-                break
+            # Score and debug images arrive independently. Only count frames
+            # whose own overlay was rendered after the final score arrived.
+            if node.score and complete(node.score['mode_hits']):
+                if final_deadline is None:
+                    final_deadline = now + 3.
+                if (node.first_final_frame is not None and
+                        node.frames_written - node.first_final_frame >= 20):
+                    break
         result=node.finish(time.monotonic()-start)
         print(json.dumps(result),flush=True)
     finally:
