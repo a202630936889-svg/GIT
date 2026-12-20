@@ -1,0 +1,19 @@
+﻿2027 机甲杯中期考核  /  电控
+
+Git 仓库  https://github.com/a202630936889-svg/GIT
+电控目录  https://github.com/a202630936889-svg/GIT/tree/main/firmware
+
+主工程
+firmware/car_f427_fixed/     F427 四路电机、舵机、PS2 手柄及串口调试
+提交包内的 car_f427_fixed/ 为主工程，Keil 工程文件在 MDK-ARM/car_f427.uvprojx。
+
+分项演示
+01  手柄对频与解包    firmware/jgb37_545_f401/（单电机测试）
+02  串口通信          firmware/serial_f401/（独立串口测试）
+03  舵机角度控制      firmware/car_f427_fixed/（另有 firmware/servo_f401/ 单项测试）
+04  底盘电机调速      firmware/car_f427_fixed/
+05  无线遥控          firmware/car_f427_fixed/
+
+版本管理
+我们用 Git 跟踪源码和工程配置的变更，通过 GitHub 分支与 Pull Request 协作。
+firmware/car_f427/ 保留早期版本，firmware/ec.v3/ 为队友提交的工程。

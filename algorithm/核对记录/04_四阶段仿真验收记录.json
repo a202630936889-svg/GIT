@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "side": "blue",
+  "wall_seconds": 13.495320150999987,
+  "score": {
+    "total": 900,
+    "mode_hits": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "balls_fired": 20,
+    "penalty": 0
+  },
+  "baseline_score": {
+    "total": 0,
+    "mode_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "balls_fired": 0,
+    "penalty": 0
+  },
+  "measured_shots": 20,
+  "hit_rate": 1.0,
+  "hits": [
+    {
+      "stamp": 1.524,
+      "target": 4,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 2.043,
+      "target": 3,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 2.517,
+      "target": 1,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 2.941,
+      "target": 0,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 3.425,
+      "target": 2,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 3.964,
+      "target": 3,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 4.427,
+      "target": 4,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 4.92,
+      "target": 1,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 5.408,
+      "target": 2,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 5.838,
+      "target": 0,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 6.402,
+      "target": 4,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 6.841,
+      "target": 0,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 7.321,
+      "target": 1,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 7.795,
+      "target": 3,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 8.22,
+      "target": 2,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 8.802,
+      "target": 1,
+      "valid": true,
+      "score": 60,
+      "was_pending": true
+    },
+    {
+      "stamp": 9.382,
+      "target": 2,
+      "valid": true,
+      "score": 60,
+      "was_pending": true
+    },
+    {
+      "stamp": 9.854,
+      "target": 0,
+      "valid": true,
+      "score": 60,
+      "was_pending": true
+    },
+    {
+      "stamp": 10.381,
+      "target": 3,
+      "valid": true,
+      "score": 60,
+      "was_pending": true
+    },
+    {
+      "stamp": 10.816,
+      "target": 4,
+      "valid": true,
+      "score": 60,
+      "was_pending": true
+    }
+  ],
+  "motion": {
+    "fixed": {
+      "samples": 72,
+      "speed_min": 0.0,
+      "speed_max": 0.0,
+      "angular_travel": 2e-06
+    },
+    "random_fixed": {
+      "samples": 53,
+      "speed_min": 0.0,
+      "speed_max": 0.0,
+      "angular_travel": 0.0
+    },
+    "small": {
+      "samples": 54,
+      "speed_min": 0.0,
+      "speed_max": 1.047198,
+      "angular_travel": 2.4200730000000004
+    },
+    "big": {
+      "samples": 57,
+      "speed_min": 0.000952,
+      "speed_max": 2.089774,
+      "angular_travel": 3.0280009999999997
+    }
+  },
+  "classification": {
+    "count": 1007,
+    "correct": 941,
+    "missed": 66
+  },
+  "pnp_error_m": {
+    "count": 282,
+    "median": 0.014645028216213597,
+    "p95": 0.032540785173157,
+    "maximum": 0.0833839667187477
+  },
+  "plane_error_m": {
+    "count": 282,
+    "median": 0.01406374741419638,
+    "p95": 0.03241442151836061,
+    "maximum": 0.051876685961160345
+  },
+  "metric_note": "Truth at nearest stamp <=60ms, linear motion interpolation; exclude observed lamp transitions. Miss counts require full lamp cross in camera FOV; occlusion not modeled. False detections included. Pose is LED-front translation. Controller never subscribes to truth."
+}
