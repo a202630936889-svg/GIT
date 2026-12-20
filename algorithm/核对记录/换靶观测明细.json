@@ -1,0 +1,242 @@
+[
+  {
+    "run": "audit02",
+    "stage": "small",
+    "target": 1,
+    "start_s": 5.585,
+    "end_s": 6.05,
+    "observed_span_s": 0.465
+  },
+  {
+    "run": "audit02",
+    "stage": "small",
+    "target": 2,
+    "start_s": 6.051,
+    "end_s": 6.5,
+    "observed_span_s": 0.449
+  },
+  {
+    "run": "audit02",
+    "stage": "small",
+    "target": 3,
+    "start_s": 6.515,
+    "end_s": 6.95,
+    "observed_span_s": 0.435
+  },
+  {
+    "run": "audit02",
+    "stage": "small",
+    "target": 0,
+    "start_s": 6.957,
+    "end_s": 7.45,
+    "observed_span_s": 0.493
+  },
+  {
+    "run": "audit02",
+    "stage": "small",
+    "target": 4,
+    "start_s": 7.482,
+    "end_s": 7.95,
+    "observed_span_s": 0.468
+  },
+  {
+    "run": "audit02",
+    "stage": "big",
+    "target": 3,
+    "start_s": 7.979,
+    "end_s": 8.45,
+    "observed_span_s": 0.471
+  },
+  {
+    "run": "audit02",
+    "stage": "big",
+    "target": 4,
+    "start_s": 8.494,
+    "end_s": 8.95,
+    "observed_span_s": 0.456
+  },
+  {
+    "run": "audit02",
+    "stage": "big",
+    "target": 0,
+    "start_s": 8.973,
+    "end_s": 9.4,
+    "observed_span_s": 0.427
+  },
+  {
+    "run": "audit02",
+    "stage": "big",
+    "target": 2,
+    "start_s": 9.432,
+    "end_s": 9.9,
+    "observed_span_s": 0.468
+  },
+  {
+    "run": "audit02",
+    "stage": "big",
+    "target": 1,
+    "start_s": 9.904,
+    "end_s": 10.35,
+    "observed_span_s": 0.446
+  },
+  {
+    "run": "review01",
+    "stage": "small",
+    "target": 0,
+    "start_s": 5.5,
+    "end_s": 6.0,
+    "observed_span_s": 0.5
+  },
+  {
+    "run": "review01",
+    "stage": "small",
+    "target": 1,
+    "start_s": 6.004,
+    "end_s": 6.45,
+    "observed_span_s": 0.446
+  },
+  {
+    "run": "review01",
+    "stage": "small",
+    "target": 2,
+    "start_s": 6.481,
+    "end_s": 6.9,
+    "observed_span_s": 0.419
+  },
+  {
+    "run": "review01",
+    "stage": "small",
+    "target": 3,
+    "start_s": 6.912,
+    "end_s": 7.35,
+    "observed_span_s": 0.438
+  },
+  {
+    "run": "review01",
+    "stage": "small",
+    "target": 4,
+    "start_s": 7.376,
+    "end_s": 7.85,
+    "observed_span_s": 0.474
+  },
+  {
+    "run": "review01",
+    "stage": "big",
+    "target": 2,
+    "start_s": 7.882,
+    "end_s": 8.4,
+    "observed_span_s": 0.518
+  },
+  {
+    "run": "review01",
+    "stage": "big",
+    "target": 1,
+    "start_s": 8.405,
+    "end_s": 8.9,
+    "observed_span_s": 0.495
+  },
+  {
+    "run": "review01",
+    "stage": "big",
+    "target": 4,
+    "start_s": 8.942,
+    "end_s": 9.6,
+    "observed_span_s": 0.658
+  },
+  {
+    "run": "review01",
+    "stage": "big",
+    "target": 0,
+    "start_s": 9.615,
+    "end_s": 10.05,
+    "observed_span_s": 0.435
+  },
+  {
+    "run": "review01",
+    "stage": "big",
+    "target": 3,
+    "start_s": 10.081,
+    "end_s": 10.6,
+    "observed_span_s": 0.519
+  },
+  {
+    "run": "review02",
+    "stage": "small",
+    "target": 1,
+    "start_s": 6.681,
+    "end_s": 7.15,
+    "observed_span_s": 0.469
+  },
+  {
+    "run": "review02",
+    "stage": "small",
+    "target": 0,
+    "start_s": 7.153,
+    "end_s": 7.65,
+    "observed_span_s": 0.497
+  },
+  {
+    "run": "review02",
+    "stage": "small",
+    "target": 3,
+    "start_s": 7.66,
+    "end_s": 8.1,
+    "observed_span_s": 0.44
+  },
+  {
+    "run": "review02",
+    "stage": "small",
+    "target": 2,
+    "start_s": 8.134,
+    "end_s": 8.7,
+    "observed_span_s": 0.566
+  },
+  {
+    "run": "review02",
+    "stage": "small",
+    "target": 4,
+    "start_s": 8.715,
+    "end_s": 9.15,
+    "observed_span_s": 0.435
+  },
+  {
+    "run": "review02",
+    "stage": "big",
+    "target": 2,
+    "start_s": 9.183,
+    "end_s": 9.85,
+    "observed_span_s": 0.667
+  },
+  {
+    "run": "review02",
+    "stage": "big",
+    "target": 4,
+    "start_s": 9.882,
+    "end_s": 10.45,
+    "observed_span_s": 0.568
+  },
+  {
+    "run": "review02",
+    "stage": "big",
+    "target": 1,
+    "start_s": 10.5,
+    "end_s": 11.0,
+    "observed_span_s": 0.5
+  },
+  {
+    "run": "review02",
+    "stage": "big",
+    "target": 0,
+    "start_s": 11.033,
+    "end_s": 11.45,
+    "observed_span_s": 0.417
+  },
+  {
+    "run": "review02",
+    "stage": "big",
+    "target": 3,
+    "start_s": 11.493,
+    "end_s": 12.0,
+    "observed_span_s": 0.507
+  }
+]

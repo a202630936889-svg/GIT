@@ -1,7 +1,7 @@
 {
   "passed": true,
   "side": "blue",
-  "wall_seconds": 13.495320150999987,
+  "wall_seconds": 40.50834218700004,
   "score": {
     "total": 900,
     "mode_hits": [
@@ -28,141 +28,141 @@
   "hit_rate": 1.0,
   "hits": [
     {
-      "stamp": 1.524,
-      "target": 4,
-      "valid": true,
-      "score": 30,
-      "was_pending": true
-    },
-    {
-      "stamp": 2.043,
-      "target": 3,
-      "valid": true,
-      "score": 30,
-      "was_pending": true
-    },
-    {
-      "stamp": 2.517,
-      "target": 1,
-      "valid": true,
-      "score": 30,
-      "was_pending": true
-    },
-    {
-      "stamp": 2.941,
+      "stamp": 0.779,
       "target": 0,
       "valid": true,
       "score": 30,
       "was_pending": true
     },
     {
-      "stamp": 3.425,
+      "stamp": 1.2570000000000001,
+      "target": 4,
+      "valid": true,
+      "score": 30,
+      "was_pending": true
+    },
+    {
+      "stamp": 1.84,
       "target": 2,
       "valid": true,
       "score": 30,
       "was_pending": true
     },
     {
-      "stamp": 3.964,
+      "stamp": 2.3890000000000002,
       "target": 3,
       "valid": true,
-      "score": 40,
+      "score": 30,
       "was_pending": true
     },
     {
-      "stamp": 4.427,
-      "target": 4,
+      "stamp": 2.98,
+      "target": 1,
       "valid": true,
-      "score": 40,
+      "score": 30,
       "was_pending": true
     },
     {
-      "stamp": 4.92,
+      "stamp": 3.552,
       "target": 1,
       "valid": true,
       "score": 40,
       "was_pending": true
     },
     {
-      "stamp": 5.408,
+      "stamp": 4.143,
+      "target": 3,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 4.578,
+      "target": 0,
+      "valid": true,
+      "score": 40,
+      "was_pending": true
+    },
+    {
+      "stamp": 5.08,
       "target": 2,
       "valid": true,
       "score": 40,
       "was_pending": true
     },
     {
-      "stamp": 5.838,
-      "target": 0,
+      "stamp": 5.585,
+      "target": 4,
       "valid": true,
       "score": 40,
       "was_pending": true
     },
     {
-      "stamp": 6.402,
-      "target": 4,
-      "valid": true,
-      "score": 50,
-      "was_pending": true
-    },
-    {
-      "stamp": 6.841,
-      "target": 0,
-      "valid": true,
-      "score": 50,
-      "was_pending": true
-    },
-    {
-      "stamp": 7.321,
+      "stamp": 6.051,
       "target": 1,
       "valid": true,
       "score": 50,
       "was_pending": true
     },
     {
-      "stamp": 7.795,
+      "stamp": 6.515,
+      "target": 2,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 6.957,
       "target": 3,
       "valid": true,
       "score": 50,
       "was_pending": true
     },
     {
-      "stamp": 8.22,
-      "target": 2,
+      "stamp": 7.482,
+      "target": 0,
       "valid": true,
       "score": 50,
       "was_pending": true
     },
     {
-      "stamp": 8.802,
-      "target": 1,
+      "stamp": 7.979,
+      "target": 4,
+      "valid": true,
+      "score": 50,
+      "was_pending": true
+    },
+    {
+      "stamp": 8.494,
+      "target": 3,
       "valid": true,
       "score": 60,
       "was_pending": true
     },
     {
-      "stamp": 9.382,
-      "target": 2,
+      "stamp": 8.973,
+      "target": 4,
       "valid": true,
       "score": 60,
       "was_pending": true
     },
     {
-      "stamp": 9.854,
+      "stamp": 9.432,
       "target": 0,
       "valid": true,
       "score": 60,
       "was_pending": true
     },
     {
-      "stamp": 10.381,
-      "target": 3,
+      "stamp": 9.904,
+      "target": 2,
       "valid": true,
       "score": 60,
       "was_pending": true
     },
     {
-      "stamp": 10.816,
-      "target": 4,
+      "stamp": 10.397,
+      "target": 1,
       "valid": true,
       "score": 60,
       "was_pending": true
@@ -170,46 +170,116 @@
   ],
   "motion": {
     "fixed": {
-      "samples": 72,
+      "samples": 62,
       "speed_min": 0.0,
       "speed_max": 0.0,
-      "angular_travel": 2e-06
+      "angular_travel": 1e-06
     },
     "random_fixed": {
-      "samples": 53,
+      "samples": 57,
       "speed_min": 0.0,
       "speed_max": 0.0,
       "angular_travel": 0.0
     },
     "small": {
-      "samples": 54,
+      "samples": 60,
       "speed_min": 0.0,
       "speed_max": 1.047198,
-      "angular_travel": 2.4200730000000004
+      "angular_travel": 2.653228
     },
     "big": {
-      "samples": 57,
-      "speed_min": 0.000952,
-      "speed_max": 2.089774,
-      "angular_travel": 3.0280009999999997
+      "samples": 53,
+      "speed_min": 0.445948,
+      "speed_max": 2.08921,
+      "angular_travel": 3.4307279999999998
     }
   },
   "classification": {
-    "count": 1007,
-    "correct": 941,
-    "missed": 66
+    "count": 855,
+    "correct": 796,
+    "missed": 59
   },
   "pnp_error_m": {
-    "count": 282,
-    "median": 0.014645028216213597,
-    "p95": 0.032540785173157,
-    "maximum": 0.0833839667187477
+    "count": 262,
+    "median": 0.014267145970986125,
+    "p95": 0.03503024367909694,
+    "maximum": 0.07839456958056498
   },
   "plane_error_m": {
-    "count": 282,
-    "median": 0.01406374741419638,
-    "p95": 0.03241442151836061,
-    "maximum": 0.051876685961160345
+    "count": 262,
+    "median": 0.0120027409152092,
+    "p95": 0.03205714974736052,
+    "maximum": 0.042208035122810135
   },
-  "metric_note": "Truth at nearest stamp <=60ms, linear motion interpolation; exclude observed lamp transitions. Miss counts require full lamp cross in camera FOV; occlusion not modeled. False detections included. Pose is LED-front translation. Controller never subscribes to truth."
+  "metric_note": "Truth at nearest stamp <=60ms, linear motion interpolation; exclude observed lamp transitions. Miss counts require full lamp cross in camera FOV; occlusion not modeled. False detections included. Pose is LED-front translation. Controller never subscribes to truth.",
+  "diagnostics": {
+    "confusion": [
+      {
+        "expected": "active",
+        "predicted": "active",
+        "count": 530
+      },
+      {
+        "expected": "active",
+        "predicted": "missed",
+        "count": 2
+      },
+      {
+        "expected": "pending",
+        "predicted": "missed",
+        "count": 57
+      },
+      {
+        "expected": "pending",
+        "predicted": "pending",
+        "count": 266
+      }
+    ],
+    "pnp_error_m_by_stage": {
+      "fixed": {
+        "count": 77,
+        "median": 0.0063728950298031955,
+        "p95": 0.01712580436132203,
+        "maximum": 0.02202791084947209
+      },
+      "random_fixed": {
+        "count": 63,
+        "median": 0.0058235871066689955,
+        "p95": 0.019226767077165263,
+        "maximum": 0.06731023216573213
+      },
+      "small": {
+        "count": 63,
+        "median": 0.018029152942133468,
+        "p95": 0.02808179340395358,
+        "maximum": 0.07839456958056498
+      },
+      "big": {
+        "count": 59,
+        "median": 0.026097635435790873,
+        "p95": 0.04172766548957129,
+        "maximum": 0.0693240577201122
+      }
+    },
+    "processing_ms": {
+      "count": 399,
+      "median": 4.237906000014391,
+      "p95": 5.52097469999353,
+      "maximum": 15.384519000008368
+    },
+    "misses_with_hit_reference": 59,
+    "misses_within_150ms_before_hit": 59
+  },
+  "video": {
+    "frames": 781,
+    "fps": 20,
+    "final_counts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "first_final_frame": 761,
+    "complete": true
+  }
 }
